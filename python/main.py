@@ -1,0 +1,18 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from config.database import Base, engine
+from routes.api import api_router
+
+Base.metadata.create_all(bind=engine)  # crée les tables si elles n'existent pas
+
+app = FastAPI(title="Mini Blog API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],  # adresse de ton React (Vite)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(api_router)
