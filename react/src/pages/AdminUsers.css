@@ -1,0 +1,130 @@
+.admin-users__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-users__search {
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(124, 184, 154, 0.3);
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-h);
+  outline: none;
+  width: 240px;
+}
+
+.admin-users__search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.admin-users__table-wrap {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.admin-users__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-users__table th {
+  padding: 0.85rem 1.1rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  border-bottom: 1px solid rgba(124, 184, 154, 0.18);
+}
+
+.admin-users__table td {
+  padding: 0.9rem 1.1rem;
+  color: var(--text-h);
+  border-bottom: 1px solid rgba(124, 184, 154, 0.1);
+  vertical-align: middle;
+}
+
+.admin-users__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-users__table tbody tr:hover td {
+  background: rgba(124, 184, 154, 0.04);
+}
+
+.admin-users__row--editing td {
+  background: rgba(111, 169, 138, 0.06);
+}
+
+.admin-users__row--editing input,
+.admin-users__row--editing select {
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(124, 184, 154, 0.3);
+  background: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--text-h);
+  width: 100%;
+  outline: none;
+}
+
+.admin-users__row--editing input:focus,
+.admin-users__row--editing select:focus {
+  border-color: var(--accent);
+}
+
+.admin-users__name {
+  font-weight: 600;
+}
+
+.admin-users__badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-users__badge--admin {
+  background: rgba(124, 184, 154, 0.2);
+  color: var(--accent-deep);
+}
+
+.admin-users__badge--user {
+  background: rgba(90, 107, 99, 0.1);
+  color: var(--text);
+}
+
+.admin-users__actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.admin-users__state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.admin-users__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}

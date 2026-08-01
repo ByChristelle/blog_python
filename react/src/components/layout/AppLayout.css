@@ -1,0 +1,14 @@
+.app-layout {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(168, 213, 192, 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(124, 184, 154, 0.18), transparent 50%),
+    #f7faf8;
+}
+
+.app-layout__content {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  /* extra bottom padding to clear the fixed bottom-nav (~72px) */
+  padding: 2rem 1.25rem calc(72px + 1.5rem);
+}

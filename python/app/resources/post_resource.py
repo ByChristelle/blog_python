@@ -7,7 +7,9 @@ class PostResource(BaseModel):
     title: str
     content: str
     created_at: datetime
-    author: UserResource
+    author: UserResource  
+    total_likes: int
+    comment_count: int
 
     class Config:
         from_attributes = True

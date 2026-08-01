@@ -1,0 +1,27 @@
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(124, 184, 154, 0.28);
+  background: #fff;
+  color: var(--text-h);
+  font: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+.comment-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.comment-form .btn-primary {
+  align-self: flex-start;
+}

@@ -1,0 +1,42 @@
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  border: 1.5px solid rgba(124, 184, 154, 0.35);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.like-button svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.2s ease;
+}
+
+.like-button:hover {
+  background: rgba(220, 100, 100, 0.06);
+  border-color: rgba(200, 90, 90, 0.4);
+  color: #b05050;
+  transform: scale(1.04);
+}
+
+.like-button:hover svg {
+  transform: scale(1.2);
+}
+
+.like-button--active {
+  border-color: #e07070;
+  background: rgba(220, 100, 100, 0.08);
+  color: #b05050;
+}
+
+.like-button--active svg {
+  color: #c55;
+}
