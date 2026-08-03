@@ -1,7 +1,14 @@
-from sqlalchemy import Column, Integer, String, DateTime
+import enum
+from sqlalchemy import Column, Integer, String, DateTime, Enum
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from config.database import Base
+
+
+class StatusEnum(str, enum.Enum):
+    active = "active"
+    suspended = "suspended"
+
 
 class User(Base):
     __tablename__ = "users"
@@ -12,6 +19,7 @@ class User(Base):
     hashed_password = Column(String, nullable=False)
     role = Column(String, nullable=False, default="user")  # "admin" | "user"
     created_at = Column(DateTime, default=datetime.utcnow)
+    status = Column(Enum(StatusEnum), default=StatusEnum.active, nullable=False)
 
     posts = relationship("Post", back_populates="author")
     comments = relationship("Comment", back_populates="author")

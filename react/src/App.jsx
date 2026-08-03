@@ -33,6 +33,7 @@ const App = () => {
       <Route path="/posts/:postId" element={<PrivatePage><PostDetail /></PrivatePage>} />
       <Route path="/posts/:postId/edit" element={<PrivatePage><EditPost /></PrivatePage>} />
       <Route path="/admin/users" element={<AdminPage><AdminUsers /></AdminPage>} />
+      <Route path="/user/create" element={<PrivatePage><CreateUser /></PrivatePage>} />
     </Routes>
   );
 };

@@ -3,6 +3,8 @@ import { getUsers, updateUser, deleteUser } from "../api/admin.api";
 import { useNotify } from "../hooks/useNotify";
 import { formatDate } from "../utils/formatDate";
 import "./AdminUsers.css";
+import { Link } from "react-router-dom";
+
 
 const ROLES = ["user", "admin"];
 
@@ -60,6 +62,21 @@ const AdminUsers = () => {
     }
   };
 
+  const handleToggleStatus = async (user) => {
+    const current = user.status === "suspended" ? "suspended" : "active";
+    const next = current === "suspended" ? "active" : "suspended";
+    const label = next === "suspended" ? "Suspendre" : "Réactiver";
+    const ok = await confirm(`${label} cet utilisateur ?`);
+    if (!ok) return;
+    try {
+      await updateUser(user.id, { status: next });
+      notify(`Utilisateur ${next === "suspended" ? "suspendu" : "réactivé"}`, "success");
+      load();
+    } catch {
+      notify("Impossible de modifier le statut", "error");
+    }
+  };
+
   return (
     <section className="admin-users">
       <header className="admin-users__header">
@@ -88,6 +105,7 @@ const AdminUsers = () => {
                 <th>Nom</th>
                 <th>Email</th>
                 <th>Rôle</th>
+                <th>Statut</th>
                 <th>Inscrit le</th>
                 <th>Actions</th>
               </tr>
@@ -107,6 +125,11 @@ const AdminUsers = () => {
                         {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </td>
+                    <td>
+                      <span className={`admin-users__badge admin-users__badge--${u.status === "suspended" ? "suspended" : "active"}`}>
+                        {u.status === "suspended" ? "Suspendu" : "Actif"}
+                      </span>
+                    </td>
                     <td>{formatDate(u.created_at)}</td>
                     <td className="admin-users__actions">
                       <button className="btn-primary" onClick={() => handleSave(u.id)}>Sauver</button>
@@ -118,10 +141,50 @@ const AdminUsers = () => {
                     <td className="admin-users__name">{u.username}</td>
                     <td>{u.email}</td>
                     <td><span className={`admin-users__badge admin-users__badge--${u.role}`}>{u.role}</span></td>
+                    <td>
+                      <span className={`admin-users__badge admin-users__badge--${u.status === "suspended" ? "suspended" : "active"}`}>
+                        {u.status === "suspended" ? "Suspen" : "Actif"}
+                      </span>
+                    </td>
                     <td>{formatDate(u.created_at)}</td>
                     <td className="admin-users__actions">
-                      <button className="btn-ghost" onClick={() => startEdit(u)}>Modifier</button>
-                      <button className="btn-danger" onClick={() => handleDelete(u.id)}>Supprimer</button>
+                            <button 
+                                className="btn-ghost" 
+                                onClick={() => startEdit(u)}
+                                title="Modifier cet utilisateur"
+                                aria-label="Modifier">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="20" height="20">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                      </svg>
+                            </button>
+
+                            <button
+                                className="btn-ghost"
+                                onClick={() => handleToggleStatus(u)}
+                                title={u.status === "suspended" ? "Réactiver cet utilisateur" : "Suspendre cet utilisateur"}
+                                aria-label={u.status === "suspended" ? "Réactiver" : "Suspendre"}
+                            >
+                              {u.status === "suspended" ? (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="20" height="20">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                              ) : (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="20" height="20">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636a9 9 0 1 1-12.728 0m12.728 0L5.636 18.364m12.728-12.728L5.636 18.364" />
+                                </svg>
+                              )}
+                            </button>
+
+                            <button 
+    className="btn-danger" 
+    onClick={() => handleDelete(u.id)}
+    title="Supprimer cet utilisateur"
+    aria-label="Supprimer"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" width="20" height="20">
+      <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+    </svg>
+                            </button>
                     </td>
                   </tr>
                 )
@@ -138,6 +201,13 @@ const AdminUsers = () => {
           <button className="btn-ghost" disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>Suiv. →</button>
         </div>
       )}
+
+      <Link to="/user/create" className="fab" aria-label="Créer un article">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </Link>
     </section>
   );
 };

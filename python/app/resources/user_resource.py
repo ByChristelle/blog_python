@@ -6,6 +6,7 @@ class UserResource(BaseModel):
     username: str
     email: str
     role: str
+    status: str
     created_at: datetime
 
     class Config:

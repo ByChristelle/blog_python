@@ -4,7 +4,7 @@ from jose import jwt, JWTError
 from sqlalchemy.orm import Session
 from config.settings import settings
 from config.database import get_db
-from app.models.user import User
+from app.models.user import User, StatusEnum
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
@@ -24,4 +24,6 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     user = db.query(User).filter(User.id == int(user_id)).first()
     if user is None:
         raise credentials_exception
+    if user.status == StatusEnum.suspended:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Compte suspendu")
     return user

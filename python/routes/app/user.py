@@ -11,6 +11,8 @@ from app.controllers.user.get_user import get_user_controller
 from app.controllers.user.update_user import update_user_controller
 from app.controllers.user.delete_user import delete_user_controller
 from app.requests.user_request import AdminUpdateUserRequest
+from app.requests.user_request import UserCreateRequest, 
+
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -19,6 +21,13 @@ def me(current_user: User = Depends(get_current_user)):
     return get_me_controller(current_user)
 
 # ── Admin routes ──────────────────────────────────────────────────────────────
+
+
+
+@router.post("/", response_model=UserResource)
+def create(data: UserCreateRequest, db: Session = Depends(get_db)):
+    return create_user_controller(data, db)
+
 
 @router.get("/", response_model=dict)
 def list_users(
@@ -41,13 +50,13 @@ def get_user(user_id: int, db: Session = Depends(get_db), _: User = Depends(requ
     return get_user_controller(user_id, db)
 
 @router.put("/{user_id}", response_model=UserResource)
-def update_user(
+async def update_user(
     user_id: int,
     data: AdminUpdateUserRequest,
     db: Session = Depends(get_db),
     _: User = Depends(require_admin),
 ):
-    return update_user_controller(user_id, data, db)
+    return await update_user_controller(user_id, data, db)
 
 @router.delete("/{user_id}")
 def delete_user(

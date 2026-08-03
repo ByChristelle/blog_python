@@ -2,10 +2,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config.database import Base, engine
 from routes.api import api_router
+from routes.ws.user_socket import router as ws_router
 
 Base.metadata.create_all(bind=engine)  # crée les tables si elles n'existent pas
 
 app = FastAPI(title="Mini Blog API")
+app.include_router(ws_router)
 
 app.add_middleware(
     CORSMiddleware,

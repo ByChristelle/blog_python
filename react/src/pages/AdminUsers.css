@@ -107,6 +107,16 @@
   color: var(--text);
 }
 
+.admin-users__badge--active {
+  background: rgba(124, 184, 154, 0.16);
+  color: var(--accent-deep);
+}
+
+.admin-users__badge--suspended {
+  background: rgba(180, 90, 90, 0.12);
+  color: #8a3d3d;
+}
+
 .admin-users__actions {
   display: flex;
   gap: 0.45rem;

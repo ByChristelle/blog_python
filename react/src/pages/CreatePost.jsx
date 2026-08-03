@@ -20,7 +20,7 @@ const CreatePost = () => {
     e.preventDefault();
     setError("");
     try {
-      const response = await createPost(formData);
+            const response = await createPost(formData);
       notify("Article publié", "success");
       navigate(`/posts/${response.data.id}`);
     } catch {
@@ -59,3 +59,4 @@ const CreatePost = () => {
 };
 
 export default CreatePost;
+
