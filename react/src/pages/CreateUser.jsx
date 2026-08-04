@@ -8,65 +8,73 @@ import "./PostForm.css";
 
 
 const CreateUser = () => {
-    const [formData, setFormData] = useState({username:"" , email:""});
-     const [error, setError] = useState("");
+    // 1. CORRIGÉ : Utiliser 'password' au lieu de 'hashed_password'
+    const [formData, setFormData] = useState({ 
+        username: "", 
+        email: "",
+        password: "" 
+    });
+    const [error, setError] = useState("");
     const navigate = useNavigate();
     const { notify } = useNotify();
 
     
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
 
 
-   const handleSubmit = async (e) => {
-      e.preventDefault();
-      setError("");
-      try {
-              const response = await createUser(formData);
-        notify("Utilisateur", "success");
-        navigate(`/user/${response.data.id}`);
-      } catch {
-        setError("Erreur lors de l'enregistrement' de l'utilisateur");
-        notify("creation impossible", "error");
-      }
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError("");
+        try {
+            const response = await createUser(formData);
+            notify("Utilisateur créé", "success");
+            navigate(`/admin/users`);
+        } catch {
+            setError("Erreur lors de l'enregistrement de l'utilisateur");
+            notify("Création impossible", "error");
+        }
     };
 
     return (
-    <form className="glass-panel post-form" onSubmit={handleSubmit}>
-      <h1 className="page-title">Nouvel utiisateur</h1>
-      {/* <p className="page-subtitle">Partage une idée, une note, une histoire.</p>
-      {error && <p className="form-error">{error}</p>} */}
-      <BaseInput
-        className="field-stack"
-        label="Titre"
-        name="title"
-        value={formData.title}
-        onChange={handleChange}
-      />
-      <BaseInput
-        className="field-stack"
-        label="Titre"
-        name="title"
-        value={formData.title}
-        onChange={handleChange}
-      />
-      {/* <div className="field-stack">
-        <label htmlFor="content">Contenu</label>
-        <textarea
-          id="content"
-          name="content"
-          value={formData.content}
-          onChange={handleChange}
-          rows={10}
-        />
-      </div> */}
-      <BaseButton className="btn-primary" type="submit">
-        Publier
-      </BaseButton>
-    </form>
-  );
+        <form className="glass-panel post-form" onSubmit={handleSubmit}>
+            <h1 className="page-title">Nouvel utilisateur</h1>
+            
+            {error && <p className="form-error" style={{color: 'red'}}>{error}</p>}
+
+            <BaseInput
+                className="field-stack"
+                label="Nom d'utilisateur"
+                name="username"
+                value={formData.username}
+                onChange={handleChange}
+            />
+
+            <BaseInput
+                className="field-stack"
+                label="Adresse Email"
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+            />
+
+            {/* 2 & 3. CORRIGÉ : L'attribut name doit valoir "password" et le type "password" masque la saisie */}
+            <BaseInput
+                className="field-stack"
+                label="Mot de passe"
+                name="password"
+                type="password" 
+                value={formData.password}
+                onChange={handleChange}
+            />
+            
+            <BaseButton className="btn-primary" type="submit">
+                Enregistrer
+            </BaseButton>
+        </form>
+    );
 };
 
-
-export default CreateUser
+export default CreateUser;

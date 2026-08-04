@@ -74,11 +74,17 @@ const PostDetail = () => {
   return (
     <article className="post-detail">
       <div className="glass-panel post-detail__card">
+        {post.image_url && (
+        <img
+          src={`${import.meta.env.VITE_API_URL}${post.image_url}`}
+          alt={post.title}
+        />
+      )}
         <h1 className="page-title">{post.title}</h1>
         <p className="post-detail__meta">
           Par {post.author.username} — {formatDate(post.created_at)}
         </p>
-        <p className="post-detail__content">{post.content}</p>
+        <div className="post-detail__content" dangerouslySetInnerHTML={{ __html: post.content }} />
 
         <div className="post-detail__toolbar">
           <LikeButton postId={postId} initialTotalLikes={post.total_likes} />

@@ -10,6 +10,8 @@ import PrivateRoute from "./routes/PrivateRoute";
 import PublicRoute from "./routes/PublicRoute";
 import AdminRoute from "./routes/AdminRoute";
 import AppLayout from "./components/layout/AppLayout";
+import CreateUser from "./pages/CreateUser";
+
 
 const PrivatePage = ({ children }) => (
   <PrivateRoute>
@@ -33,7 +35,7 @@ const App = () => {
       <Route path="/posts/:postId" element={<PrivatePage><PostDetail /></PrivatePage>} />
       <Route path="/posts/:postId/edit" element={<PrivatePage><EditPost /></PrivatePage>} />
       <Route path="/admin/users" element={<AdminPage><AdminUsers /></AdminPage>} />
-      <Route path="/user/create" element={<PrivatePage><CreateUser /></PrivatePage>} />
+      <Route path="/user/create" element={<AdminPage><CreateUser /></AdminPage>} />
     </Routes>
   );
 };

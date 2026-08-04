@@ -57,14 +57,11 @@ const EditPost = () => {
         value={formData.title}
         onChange={handleChange}
       />
-      <div className="field-stack">
-        <label htmlFor="content">Contenu</label>
-        <textarea
-          id="content"
-          name="content"
+      <div>
+        <label>Contenu</label>
+        <RichTextEditor
           value={formData.content}
-          onChange={handleChange}
-          rows={10}
+          onChange={(content) => setFormData({ ...formData, content })}
         />
       </div>
       <BaseButton className="btn-primary" type="submit">

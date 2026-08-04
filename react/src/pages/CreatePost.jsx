@@ -5,12 +5,15 @@ import BaseInput from "../components/ui/BaseInput";
 import BaseButton from "../components/ui/BaseButton";
 import { useNotify } from "../hooks/useNotify";
 import "./PostForm.css";
+import RichTextEditor from "../components/ui/RichTextEditor";
+import { uploadImage } from "../api/upload.api";
 
 const CreatePost = () => {
   const [formData, setFormData] = useState({ title: "", content: "" });
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { notify } = useNotify();
+  const [imageFile, setImageFile] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,7 +23,12 @@ const CreatePost = () => {
     e.preventDefault();
     setError("");
     try {
-            const response = await createPost(formData);
+      let image_url = null;
+      if (imageFile) {
+        const uploadResponse = await uploadImage(imageFile);
+        image_url = uploadResponse.data.image_url;
+      }
+            const response = await createPost({ ...formData, image_url });
       notify("Article publié", "success");
       navigate(`/posts/${response.data.id}`);
     } catch {
@@ -41,14 +49,22 @@ const CreatePost = () => {
         value={formData.title}
         onChange={handleChange}
       />
-      <div className="field-stack">
-        <label htmlFor="content">Contenu</label>
-        <textarea
-          id="content"
-          name="content"
+     <div>
+        <label>Contenu</label>
+        <RichTextEditor
           value={formData.content}
-          onChange={handleChange}
-          rows={10}
+          onChange={(content) => setFormData({ ...formData, content })}
+        />
+      </div>
+
+
+      <div>
+        <label htmlFor="image">Image (optionnel)</label>
+        <input
+          id="image"
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImageFile(e.target.files[0])}
         />
       </div>
       <BaseButton className="btn-primary" type="submit">

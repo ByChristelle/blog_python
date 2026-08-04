@@ -11,7 +11,8 @@ from app.controllers.user.get_user import get_user_controller
 from app.controllers.user.update_user import update_user_controller
 from app.controllers.user.delete_user import delete_user_controller
 from app.requests.user_request import AdminUpdateUserRequest
-from app.requests.user_request import UserCreateRequest, 
+from app.requests.user_request import UserCreateRequest
+from app.controllers.user.create_user import create_user_controller
 
 
 router = APIRouter(prefix="/users", tags=["Users"])
@@ -23,10 +24,11 @@ def me(current_user: User = Depends(get_current_user)):
 # ── Admin routes ──────────────────────────────────────────────────────────────
 
 
-
-@router.post("/", response_model=UserResource)
-def create(data: UserCreateRequest, db: Session = Depends(get_db)):
+# Côté FastAPI
+@router.post("/")  # <-- Vérifiez que c'est bien .post ici
+def create_new_user_route(data: UserCreateRequest, db: Session = Depends(get_db)):
     return create_user_controller(data, db)
+
 
 
 @router.get("/", response_model=dict)

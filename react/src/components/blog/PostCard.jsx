@@ -4,6 +4,7 @@ import { formatDate } from "../../utils/formatDate";
 import { toggleLike } from "../../api/likes.api";
 import { createComment } from "../../api/comments.api";
 import "./PostCard.css";
+import { stripHtml } from "../../utils/stripHtml";
 
 const IconArrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -60,6 +61,15 @@ const PostCard = ({ post }) => {
 
   return (
     <article className="glass-panel post-card">
+
+      {post.image_url && (
+        <img
+          src={`${import.meta.env.VITE_API_URL}${post.image_url}`}
+          alt={post.title}
+          className="post-card__image"
+        />
+      )}
+      
       <div className="post-card__body">
         <h2 className="post-card__title">
           <Link to={`/posts/${post.id}`}>{post.title}</Link>
@@ -70,9 +80,10 @@ const PostCard = ({ post }) => {
           <IconClock />
           {formatDate(post.created_at)}
         </p>
-        {post.content && (
+       {post.content && (
           <p className="post-card__excerpt">
-            {post.content.slice(0, 120)}{post.content.length > 120 ? "…" : ""}
+            {stripHtml(post.content).slice(0, 120)}
+            {stripHtml(post.content).length > 120 ? "…" : ""}
           </p>
         )}
       </div>
