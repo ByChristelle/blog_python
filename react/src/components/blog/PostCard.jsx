@@ -62,24 +62,27 @@ const PostCard = ({ post }) => {
   return (
     <article className="glass-panel post-card">
 
-      {post.image_url && (
-        <img
-          src={`${import.meta.env.VITE_API_URL}${post.image_url}`}
-          alt={post.title}
-          className="post-card__image"
-        />
-      )}
-      
+    
       <div className="post-card__body">
-        <h2 className="post-card__title">
-          <Link to={`/posts/${post.id}`}>{post.title}</Link>
-        </h2>
+
         <p className="post-card__meta">
           <span className="post-card__author">@{post.author.username}</span>
           <span className="post-card__sep" aria-hidden="true">·</span>
           <IconClock />
           {formatDate(post.created_at)}
         </p>
+        <h2 className="post-card__title">
+          <Link to={`/posts/${post.id}`}>{post.title}</Link>
+        </h2>
+           {post.image_url && (
+        <img 
+          src={`${import.meta.env.VITE_API_URL}${post.image_url}`}
+          alt={post.title}
+          className="post-card__image" 
+        />
+      )}
+      
+        
        {post.content && (
           <p className="post-card__excerpt">
             {stripHtml(post.content).slice(0, 120)}

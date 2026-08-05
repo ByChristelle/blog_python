@@ -11,11 +11,12 @@ Base.metadata.create_all(bind=engine)  # crée les tables si elles n'existent pa
 
 app = FastAPI(title="Mini Blog API")
 app.include_router(ws_router)
+app.include_router(api_router)
 
 # Crée le dossier 'uploads' automatiquement s'il est manquant
 if not os.path.exists("uploads"):
     os.makedirs("uploads")
-    
+
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 app.add_middleware(
@@ -26,4 +27,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(api_router)
+# app.include_router(api_router)

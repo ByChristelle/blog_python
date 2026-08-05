@@ -191,3 +191,10 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+.post-card__image {
+  width: 100%;          /* S'adapte à la largeur de la carte */
+  height: 200px;        /* Fixe une hauteur maximale raisonnable */
+  object-fit: cover;    /* Aligne et recadre proprement l'image sans la déformer */
+  border-radius: 8px;   /* Optionnel : arrondit les angles pour un effet propre */
+}

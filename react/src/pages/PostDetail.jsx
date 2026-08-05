@@ -75,9 +75,10 @@ const PostDetail = () => {
     <article className="post-detail">
       <div className="glass-panel post-detail__card">
         {post.image_url && (
-        <img
+        <img 
           src={`${import.meta.env.VITE_API_URL}${post.image_url}`}
           alt={post.title}
+          className="post-card__image" 
         />
       )}
         <h1 className="page-title">{post.title}</h1>
